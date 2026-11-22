@@ -32,9 +32,15 @@ die() {
 [[ $# -eq 2 ]] || die "Usage: $0 <checkout> <output directory>"
 checkout=$(cd "$1" && pwd)
 output=$2
-[[ -f $checkout/.mvn/maven.config ]] || die "$checkout is not a toml checkout."
-version=$(sed -nE 's/.*-Drevision=([^[:space:]]+).*/\1/p' "$checkout/.mvn/maven.config")
-[[ -n $version ]] || die "No -Drevision in $checkout/.mvn/maven.config."
+[[ -f $checkout/pom.xml && -x $checkout/mvnw ]] || die "$checkout is not a toml checkout."
+# The project's version is the first <version> after the parent's.
+version=$(awk '/<\/parent>/ { found = 1 } found && /<version>/ { gsub(/.*<version>|<\/version>.*/, ""); print; exit }' \
+    "$checkout/pom.xml")
+# Up to v0.1.0, the POMs read ${revision}, set in .mvn/maven.config.
+if [[ $version == '${revision}' ]]; then
+    version=$(sed -nE 's/.*-Drevision=([^[:space:]]+).*/\1/p' "$checkout/.mvn/maven.config")
+fi
+[[ -n $version ]] || die "No version in $checkout/pom.xml."
 
 modules=()
 source_paths=()

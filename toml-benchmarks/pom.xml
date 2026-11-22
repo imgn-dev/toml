@@ -8,7 +8,7 @@
   <parent>
     <groupId>be.imgn.toml</groupId>
     <artifactId>toml-parent</artifactId>
-    <version>${revision}</version>
+    <version>0.2.0-SNAPSHOT</version>
   </parent>
 
   <artifactId>toml-benchmarks</artifactId>
@@ -38,7 +38,7 @@
     <dependency>
       <groupId>be.imgn.toml</groupId>
       <artifactId>toml</artifactId>
-      <version>${revision}</version>
+      <version>${project.version}</version>
     </dependency>
     <dependency>
       <groupId>be.imgn.gaia</groupId>
