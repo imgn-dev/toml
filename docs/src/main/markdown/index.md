@@ -1,8 +1,8 @@
 # toml
 
 toml is a [TOML 1.1](https://toml.io/en/v1.1.0) parser and writer for Java 25 or later, with no dependency besides
-[gaia-core](https://imgn-dev.github.io/gaia/). Every class is documented in the
-[API documentation](https://imgn-dev.github.io/toml/api/latest/).
+[gaia-core](https://imgn.dev/gaia/). Every class is documented in the
+[API documentation](https://imgn.dev/toml/api/latest/).
 
 - It accepts every valid document and rejects every invalid one in the
   [toml-test](https://github.com/toml-lang/toml-test) suite (TOML 1.1.0 manifest).

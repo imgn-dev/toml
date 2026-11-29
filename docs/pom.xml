@@ -14,7 +14,7 @@
   <artifactId>toml-docs</artifactId>
 
   <name>TOML documentation</name>
-  <description>The guide published at https://imgn-dev.github.io/toml/, and the generator that turns its Markdown into HTML. Not published.</description>
+  <description>The guide published at https://imgn.dev/toml/, and the generator that turns its Markdown into HTML. Not published.</description>
 
   <properties>
     <!-- Never installed or deployed: the guide goes to GitHub Pages. -->

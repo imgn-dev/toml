@@ -12,8 +12,8 @@ A [TOML 1.1](https://toml.io/en/v1.1.0) parser and writer for Java 25+, with no 
 - Binds documents to records, through code an annotation processor generates: no reflection.
 - Loads `ResourceBundle`s from TOML resources, whose values keep their type.
 
-[Guide](https://imgn-dev.github.io/toml/). API documentation: [latest](https://imgn-dev.github.io/toml/api/latest/),
-or [every released version](https://imgn-dev.github.io/toml/api/).
+[Guide](https://imgn.dev/toml/). API documentation: [latest](https://imgn.dev/toml/api/latest/),
+or [every released version](https://imgn.dev/toml/api/).
 
 ## Coordinates
 
