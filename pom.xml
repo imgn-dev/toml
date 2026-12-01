@@ -18,7 +18,7 @@
 
   <groupId>be.imgn.toml</groupId>
   <artifactId>toml-parent</artifactId>
-  <version>0.2.0-SNAPSHOT</version>
+  <version>0.2.0</version>
   <packaging>pom</packaging>
 
   <name>TOML parent</name>
@@ -49,7 +49,7 @@
     <!-- Reproducible builds. A release sets it to the time of the commit it
          releases (-Dproject.build.outputTimestamp, in release.yml and
          scripts/release.sh); this value only serves other builds. -->
-    <project.build.outputTimestamp>2026-11-01T00:00:00Z</project.build.outputTimestamp>
+    <project.build.outputTimestamp>2026-12-01T17:37:17Z</project.build.outputTimestamp>
 
     <gaia.version>0.2.0</gaia.version>
   </properties>
