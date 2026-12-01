@@ -11,8 +11,10 @@ import static org.assertj.core.api.Assumptions.assumeThat;
 
 import be.imgn.gaia.core.io.ByteSink;
 import be.imgn.gaia.core.io.ByteSource;
+import be.imgn.gaia.core.io.ByteWriter;
 import be.imgn.gaia.core.io.CharSink;
 import be.imgn.gaia.core.io.CharSource;
+import be.imgn.gaia.core.io.CharWriter;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.StringWriter;
@@ -315,7 +317,7 @@ class TomlTest {
     @Test
     void writesToCharSink() throws IOException {
         var writer = new StringWriter();
-        CharSink sink = () -> writer;
+        CharSink sink = () -> CharWriter.of(writer);
 
         Toml.write(TABLE, sink);
 
@@ -325,12 +327,12 @@ class TomlTest {
     @Test
     void closesStreamOfCharSink() throws IOException {
         var closed = new AtomicBoolean();
-        CharSink sink = () -> new StringWriter() {
+        CharSink sink = () -> CharWriter.of(new StringWriter() {
             @Override
             public void close() {
                 closed.set(true);
             }
-        };
+        });
 
         Toml.write(TABLE, sink);
 
@@ -340,7 +342,7 @@ class TomlTest {
     @Test
     void propagatesFailureOfCharSink() {
         var failure = new IOException("disk full");
-        CharSink sink = () -> new Writer() {
+        CharSink sink = () -> CharWriter.of(new Writer() {
             @Override
             public void write(char[] buffer, int offset, int length) throws IOException {
                 throw failure;
@@ -351,7 +353,7 @@ class TomlTest {
 
             @Override
             public void close() {}
-        };
+        });
 
         assertThatExceptionOfType(IOException.class)
                 .isThrownBy(() -> Toml.write(TABLE, sink))
@@ -361,7 +363,7 @@ class TomlTest {
     @Test
     void writesUtf8ToByteSink() throws IOException {
         var out = new ByteArrayOutputStream();
-        ByteSink sink = () -> out;
+        ByteSink sink = () -> ByteWriter.of(out);
 
         Toml.write(TomlTable.builder().put("key", new TomlString("é")).build(), sink);
 
@@ -406,8 +408,8 @@ class TomlTest {
     void rejectsNullArguments() {
         var table = TomlTable.builder().build();
         var file = directory.resolve("config.toml");
-        CharSink charSink = StringWriter::new;
-        ByteSink byteSink = ByteArrayOutputStream::new;
+        CharSink charSink = () -> CharWriter.of(new StringWriter());
+        ByteSink byteSink = () -> ByteWriter.of(new ByteArrayOutputStream());
 
         assertThatNullPointerException()
                 .isThrownBy(() -> Toml.parse(nullOf(String.class)))

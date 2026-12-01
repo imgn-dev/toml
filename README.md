@@ -21,7 +21,7 @@ or [every released version](https://imgn.dev/toml/api/).
 <dependency>
   <groupId>be.imgn.toml</groupId>
   <artifactId>toml</artifactId>
-  <version>0.2.0-SNAPSHOT</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
@@ -84,7 +84,7 @@ Annotate the root record with `@TomlConfig`, and add the processor to the compil
       <path>
         <groupId>be.imgn.toml</groupId>
         <artifactId>toml-processor</artifactId>
-        <version>0.2.0-SNAPSHOT</version>
+        <version>0.2.0</version>
       </path>
     </annotationProcessorPaths>
   </configuration>
@@ -150,7 +150,7 @@ Maven plugin adds those `provides` clauses to the compiled `module-info.class`:
 <plugin>
   <groupId>be.imgn.gaia</groupId>
   <artifactId>gaia-maven-plugin</artifactId>
-  <version>0.1.2</version>
+  <version>0.2.0</version>
   <executions>
     <execution>
       <goals>

@@ -2,7 +2,7 @@ package be.imgn.toml.processor;
 
 import static java.util.Map.entry;
 
-import be.imgn.gaia.core.text.NamingConvention;
+import be.imgn.gaia.core.base.NamingConvention;
 import be.imgn.gaia.processing.MoreElements;
 import be.imgn.gaia.processing.ProcessingContext;
 import be.imgn.gaia.processing.ProcessingException;

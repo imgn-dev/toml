@@ -72,7 +72,7 @@ public final class Toml {
     /// @throws NullPointerException if `source` is null
     public static TomlDocument parse(ByteSource source) throws IOException {
         requireNonNull(source, "source");
-        return parse(decode(source.read()));
+        return parse(decode(source.read().toByteArray()));
     }
 
     /// Parses a document read from a file, which must be UTF-8, as TOML requires.
@@ -238,7 +238,7 @@ public final class Toml {
     public static void write(TomlTable table, CharSink sink) throws IOException {
         requireNonNull(table, "table");
         requireNonNull(sink, "sink");
-        try (var out = sink.openBufferedStream()) {
+        try (var out = sink.openWriter()) {
             Emitter.write(table, out);
         }
     }
