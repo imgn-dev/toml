@@ -12,7 +12,7 @@
   <parent>
     <groupId>be.imgn.parent</groupId>
     <artifactId>parent</artifactId>
-    <version>2026-12-01</version>
+    <version>2027-01-SNAPSHOT</version>
     <relativePath/>
   </parent>
 
@@ -51,7 +51,7 @@
          scripts/release.sh); this value only serves other builds. -->
     <project.build.outputTimestamp>2026-12-01T18:09:35Z</project.build.outputTimestamp>
 
-    <gaia.version>0.2.0</gaia.version>
+    <gaia.version>0.3.0-SNAPSHOT</gaia.version>
   </properties>
 
   <build>

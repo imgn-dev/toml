@@ -23,7 +23,7 @@
     <gpg.skip>true</gpg.skip>
 
     <jmh.version>1.37</jmh.version>
-    <jackson.version>3.3.0</jackson.version>
+    <jackson.version>3.3.1</jackson.version>
     <tomlj.version>2.2.0</tomlj.version>
 
     <!-- The arguments of the JMH runner:
